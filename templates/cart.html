@@ -90,18 +90,24 @@
     <div class="order-summary">
       <h3>Order Summary</h3>
       <div class="summary-row"><span>Subtotal</span><span>${{ "%.2f"|format(total) }}</span></div>
+      {% if free_bulbs > 0 %}
+      <div class="summary-row" style="color:var(--teal-light)">
+        <span>🎁 Buy 3 Get 1 Free ({{ free_bulbs }} free bulb{{ 's' if free_bulbs > 1 else '' }})</span>
+        <span>-${{ "%.2f"|format(b3g1_discount) }}</span>
+      </div>
+      {% endif %}
       <div class="summary-row">
         <span>Shipping</span>
-        <span>{% if total >= 49 %}<span style="color:var(--green)">FREE</span>{% else %}$6.99{% endif %}</span>
+        <span>{% if total_after_discount >= 49 %}<span style="color:var(--green)">FREE</span>{% else %}$6.99{% endif %}</span>
       </div>
-      {% if total < 49 %}
-      <p class="shipping-note">Add ${{ "%.2f"|format(49 - total) }} more for free shipping →</p>
+      {% if total_after_discount < 49 %}
+      <p class="shipping-note">Add ${{ "%.2f"|format(49 - total_after_discount) }} more for free shipping →</p>
       {% else %}
       <p class="shipping-note">✓ You qualify for free shipping!</p>
       {% endif %}
       <div class="summary-row total">
         <span>Total</span>
-        <span>${{ "%.2f"|format(total if total >= 49 else total + 6.99) }}</span>
+        <span>${{ "%.2f"|format(total_after_discount if total_after_discount >= 49 else total_after_discount + 6.99) }}</span>
       </div>
       <button class="checkout-btn" onclick="showToast('Checkout coming soon — this is a demo build!','#f59e0b')">Proceed to Checkout →</button>
       <span class="continue-link"><a href="/">← Continue Shopping</a></span>

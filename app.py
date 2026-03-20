@@ -8,78 +8,87 @@ app.secret_key = 'zonelight-dev-key'
 
 # Product catalog
 PRODUCTS = {
-    "rs-zone3-22": {
-        "id": "rs-zone3-22",
+    "rs-zone3-bulb": {
+        "id": "rs-zone3-bulb",
         "name": "Reptile Systems Zone 3 T5 UVB Bulb",
         "brand": "Reptile Systems",
         "zone": 3,
         "uvb_pct": 12,
         "uvi": 4.1,
-        "size": '22"',
+        "size": '24"',
         "wattage": 24,
-        "price": 24.99,
-        "compare_price": 32.99,
+        "price": 36.99,
+        "compare_price": 44.99,
+        "type": "bulb",
         "lifespan_months": 12,
-        "best_for": ["Bearded Dragon", "Uromastyx", "Blue Tongue Skink"],
-        "stock": 47
+        "best_for": ["Bearded Dragon", "Blue Tongue Skink", "Water Dragon"],
+        "stock": 15,
+        "description": "The go-to UVB bulb for Zone 3 desert species. Delivers 4.1 UVI — exactly what bearded dragons need for healthy D3 synthesis and calcium metabolism."
     },
-    "rs-zone3-34": {
-        "id": "rs-zone3-34",
-        "name": "Reptile Systems Zone 3 T5 UVB Bulb",
+    "rs-zone4-bulb": {
+        "id": "rs-zone4-bulb",
+        "name": "Reptile Systems Zone 4 T5 UVB Bulb",
+        "brand": "Reptile Systems",
+        "zone": 4,
+        "uvb_pct": 15,
+        "uvi": 6.0,
+        "size": '24"',
+        "wattage": 24,
+        "price": 36.99,
+        "compare_price": 44.99,
+        "type": "bulb",
+        "lifespan_months": 12,
+        "best_for": ["Uromastyx", "Monitor Lizard", "Agama"],
+        "stock": 15,
+        "description": "Maximum UVB for extreme desert species. 15% output and 6.0 UVI matches the intense solar exposure of uromastyx and monitor natural habitats."
+    },
+    "rs-zone3-kit": {
+        "id": "rs-zone3-kit",
+        "name": "Reptile Systems EcoT5 Kit 12% UVB",
         "brand": "Reptile Systems",
         "zone": 3,
         "uvb_pct": 12,
         "uvi": 4.1,
-        "size": '34"',
-        "wattage": 39,
-        "price": 29.99,
-        "compare_price": 38.99,
-        "lifespan_months": 12,
-        "best_for": ["Bearded Dragon", "Uromastyx", "Blue Tongue Skink"],
-        "stock": 23
-    },
-    "rs-zone2-22": {
-        "id": "rs-zone2-22",
-        "name": "Reptile Systems Zone 2 T5 UVB Bulb",
-        "brand": "Reptile Systems",
-        "zone": 2,
-        "uvb_pct": 6,
-        "uvi": 2.0,
-        "size": '22"',
+        "size": '24"',
         "wattage": 24,
-        "price": 22.99,
-        "compare_price": 29.99,
+        "price": 97.99,
+        "compare_price": 119.99,
+        "type": "kit",
         "lifespan_months": 12,
-        "best_for": ["Leopard Gecko", "Corn Snake", "Ball Python"],
-        "stock": 31
+        "best_for": ["Bearded Dragon", "Blue Tongue Skink", "Water Dragon"],
+        "stock": 15,
+        "description": "Complete setup — fixture, reflector, and 12% UVB bulb included. Plug in and go. Everything your Zone 3 reptile needs, zero guesswork."
     },
-    "rs-zone1-22": {
-        "id": "rs-zone1-22",
-        "name": "Reptile Systems Zone 1 T5 UVB Bulb",
+    "rs-zone4-kit": {
+        "id": "rs-zone4-kit",
+        "name": "Reptile Systems EcoT5 Kit 15% UVB",
         "brand": "Reptile Systems",
-        "zone": 1,
-        "uvb_pct": 2.4,
-        "uvi": 1.0,
-        "size": '22"',
+        "zone": 4,
+        "uvb_pct": 15,
+        "uvi": 6.0,
+        "size": '24"',
         "wattage": 24,
-        "price": 19.99,
-        "compare_price": 27.99,
+        "price": 97.99,
+        "compare_price": 119.99,
+        "type": "kit",
         "lifespan_months": 12,
-        "best_for": ["Crested Gecko", "Day Gecko", "Chameleon"],
-        "stock": 18
+        "best_for": ["Uromastyx", "Monitor Lizard", "Agama"],
+        "stock": 15,
+        "description": "Complete high-intensity setup for extreme desert species. Fixture, reflector, and 15% UVB bulb. Maximum output, ready out of the box."
     }
 }
 
+# Buy 3 get 1 free — applies to bulbs only
+B3G1_PRODUCTS = ["rs-zone3-bulb", "rs-zone4-bulb"]
+
 # Species → Ferguson Zone mapping
 SPECIES_ZONES = {
-    "bearded dragon": {"zone": 3, "product": "rs-zone3-22", "tip": "Bearded dragons are Zone 3 open sun baskers. They need 4.0–6.0 UVI at the basking spot."},
-    "uromastyx": {"zone": 3, "product": "rs-zone3-34", "tip": "Uromastyx are extreme desert baskers — go with the larger 34\" for full enclosure coverage."},
-    "blue tongue skink": {"zone": 3, "product": "rs-zone3-22", "tip": "Blue tongue skinks are Zone 3 animals that benefit greatly from quality UVB."},
-    "leopard gecko": {"zone": 2, "product": "rs-zone2-22", "tip": "Leopard geckos are crepuscular but benefit from low UVB exposure. Zone 2 is ideal."},
-    "crested gecko": {"zone": 1, "product": "rs-zone1-22", "tip": "Crested geckos live in shaded forest environments. Zone 1 provides gentle UVB without overdoing it."},
-    "corn snake": {"zone": 2, "product": "rs-zone2-22", "tip": "Corn snakes benefit from low-level UVB. Zone 2 is a safe, enriching choice."},
-    "ball python": {"zone": 2, "product": "rs-zone2-22", "tip": "Ball pythons are secretive and don't need high UVB, but Zone 2 supports natural behavior."},
-    "chameleon": {"zone": 1, "product": "rs-zone1-22", "tip": "Chameleons need diffused UVB. Zone 1 with proper shade gradients mimics their forest canopy home."},
+    "bearded dragon": {"zone": 3, "product": "rs-zone3-24", "tip": "Bearded dragons are Zone 3 open sun baskers. They need 4.0–6.0 UVI at the basking spot — the 12% bulb nails it."},
+    "blue tongue skink": {"zone": 3, "product": "rs-zone3-24", "tip": "Blue tongue skinks are Zone 3 animals. The 12% UVB gives them the D3 synthesis they need for long-term health."},
+    "water dragon": {"zone": 3, "product": "rs-zone3-24", "tip": "Water dragons are active Zone 3 baskers. The 12% bulb provides appropriate UVI for their needs."},
+    "uromastyx": {"zone": 4, "product": "rs-zone4-24", "tip": "Uromastyx are extreme desert sun worshippers — Zone 4 with 15% UVB matches their intense natural environment."},
+    "monitor": {"zone": 4, "product": "rs-zone4-24", "tip": "Monitor lizards need high UVB exposure. The 15% Zone 4 bulb delivers the intense UVI they require."},
+    "agama": {"zone": 4, "product": "rs-zone4-24", "tip": "Agamas are intense sun baskers. Zone 4 at 15% UVB is the right match for their desert habitat."},
 }
 
 # Simple file-based storage for leads/orders
@@ -126,6 +135,11 @@ def cart_page():
     cart = session.get('cart', {})
     items = []
     total = 0
+    # B3G1 calculation — count total bulbs across both bulb SKUs
+    total_bulbs = sum(cart.get(pid, 0) for pid in B3G1_PRODUCTS)
+    free_bulbs = total_bulbs // 4  # every 4th bulb is free
+    b3g1_discount = round(free_bulbs * 36.99, 2) if free_bulbs > 0 else 0
+
     for pid, qty in cart.items():
         if pid in PRODUCTS:
             p = PRODUCTS[pid].copy()
@@ -133,7 +147,12 @@ def cart_page():
             p['subtotal'] = round(p['price'] * qty, 2)
             total += p['subtotal']
             items.append(p)
-    return render_template('cart.html', items=items, total=round(total, 2), cart_count=sum(cart.values()))
+
+    total_after_discount = round(total - b3g1_discount, 2)
+    return render_template('cart.html', items=items, total=round(total, 2),
+                           b3g1_discount=b3g1_discount, free_bulbs=free_bulbs,
+                           total_after_discount=total_after_discount,
+                           cart_count=sum(cart.values()))
 
 # ─── API ENDPOINTS ─────────────────────────────────────────
 
