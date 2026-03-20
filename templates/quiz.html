@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Find My Bulb | ZoneLight{% endblock %}
+{% block head %}
+<style>
+.quiz-page { max-width: 640px; margin: 60px auto; padding: 0 40px 80px; }
+.quiz-header { text-align: center; margin-bottom: 48px; }
+.quiz-header .eyebrow { margin-bottom: 16px; }
+.quiz-header h1 { font-size: 2.2rem; font-weight: 900; color: var(--white); margin-bottom: 12px; letter-spacing: -0.3px; }
+.quiz-header p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+
+.quiz-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+}
+.quiz-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 20px; }
+
+.species-input-wrap { position: relative; margin-bottom: 20px; }
+.species-input-wrap .icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 1rem; }
+.species-input {
+  width: 100%; padding: 14px 16px 14px 44px;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  border-radius: 12px; color: var(--white); font-size: 1rem; font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+.species-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-glow); }
+.species-input::placeholder { color: var(--text-dim); }
+
+.chips-label { font-size: 0.78rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip {
+  padding: 8px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.chip:hover { border-color: rgba(0,194,168,0.5); color: var(--white); background: var(--bg4); }
+.chip.selected { border-color: var(--teal); color: var(--teal-light); background: rgba(0,194,168,0.1); }
+
+/* RESULT */
+.result-card {
+  margin-top: 24px;
+  background: var(--bg3);
+  border: 1px solid rgba(16,185,129,0.25);
+  border-radius: 16px;
+  padding: 28px;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.result-zone { display: inline-flex; align-items: center; gap: 6px; background: var(--teal); color: #fff; font-size: 0.75rem; font-weight: 800; padding: 5px 12px; border-radius: 8px; margin-bottom: 14px; letter-spacing: 0.3px; }
+.result-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+.result-tip { color: #6ee7b7; font-size: 0.88rem; line-height: 1.6; margin-bottom: 20px; background: rgba(16,185,129,0.06); border-radius: 10px; padding: 12px 14px; border: 1px solid rgba(16,185,129,0.15); }
+
+.result-product {
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.rp-name { font-weight: 700; color: var(--white); font-size: 0.95rem; }
+.rp-specs { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+.rp-price { font-size: 1.4rem; font-weight: 900; color: var(--white); }
+
+.result-btns { display: flex; gap: 10px; }
+.result-btns a, .result-btns button { flex: 1; text-align: center; }
+
+.not-found {
+  margin-top: 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+.not-found p { color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+
+@media(max-width:768px) { .quiz-page { padding: 0 20px 60px; } .quiz-header h1 { font-size: 1.7rem; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="quiz-page">
+  <div class="quiz-header">
+    <div class="badge badge-blue eyebrow">🔍 Species Matcher</div>
+    <h1>Find My Bulb</h1>
+    <p>Tell us your reptile and we'll instantly match you to the right Ferguson Zone UVB bulb — no research required.</p>
+  </div>
+
+  <div class="quiz-card">
+    <h3>What reptile are you keeping?</h3>
+    <div class="species-input-wrap">
+      <span class="icon">🦎</span>
+      <input class="species-input" id="species-input" type="text" placeholder="Type your species..." oninput="filterChips(this.value)" onkeydown="if(event.key==='Enter')runQuiz()"/>
+    </div>
+    <div class="chips-label">Or pick one:</div>
+    <div class="chips" id="chips">
+      <div class="chip" onclick="selectSpecies('Bearded Dragon', this)">🦎 Bearded Dragon</div>
+      <div class="chip" onclick="selectSpecies('Uromastyx', this)">🦎 Uromastyx</div>
+      <div class="chip" onclick="selectSpecies('Leopard Gecko', this)">🦎 Leopard Gecko</div>
+      <div class="chip" onclick="selectSpecies('Crested Gecko', this)">🦎 Crested Gecko</div>
+      <div class="chip" onclick="selectSpecies('Blue Tongue Skink', this)">🦎 Blue Tongue Skink</div>
+      <div class="chip" onclick="selectSpecies('Corn Snake', this)">🐍 Corn Snake</div>
+      <div class="chip" onclick="selectSpecies('Ball Python', this)">🐍 Ball Python</div>
+      <div class="chip" onclick="selectSpecies('Chameleon', this)">🦎 Chameleon</div>
+    </div>
+    <button class="btn btn-primary" onclick="runQuiz()" style="width:100%;padding:15px;font-size:1rem">Get My Recommendation →</button>
+  </div>
+
+  <div id="result-area"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function selectSpecies(name, el) {
+  document.getElementById('species-input').value = name;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function filterChips(val) {
+  document.querySelectorAll('.chip').forEach(c => {
+    c.style.display = c.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+async function runQuiz() {
+  const species = document.getElementById('species-input').value.trim();
+  if(!species) { showToast('Pick or type a species first', '#f59e0b'); return; }
+  const res = await fetch('/api/quiz/result', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({species})
+  });
+  const data = await res.json();
+  const area = document.getElementById('result-area');
+  if(data.found) {
+    const p = data.product;
+    area.innerHTML = `
+      <div class="result-card">
+        <div class="result-zone">⚡ Ferguson Zone ${data.zone}</div>
+        <h3>✓ We found your match</h3>
+        <div class="result-tip">${data.tip}</div>
+        <div class="result-product">
+          <div>
+            <div class="rp-name">${p.name} ${p.size}</div>
+            <div class="rp-specs">${p.uvb_pct}% UVB · ${p.uvi} UVI · ${p.wattage}W T5 HO</div>
+          </div>
+          <div class="rp-price">$${p.price.toFixed(2)}</div>
+        </div>
+        <div class="result-btns">
+          <button class="btn btn-primary" onclick="addToCart('${p.id}')">Add to Cart — $${p.price.toFixed(2)}</button>
+          <a class="btn btn-outline" href="/product/${p.id}">View Details</a>
+        </div>
+      </div>`;
+  } else {
+    area.innerHTML = `
+      <div class="not-found">
+        <div style="font-size:2.5rem;margin-bottom:12px">🤔</div>
+        <p><strong style="color:var(--white)">We don't have a preset for that species yet.</strong><br>${data.message}</p>
+        <a href="mailto:hello@zonelight.com" class="btn btn-outline">Email Us →</a>
+      </div>`;
+  }
+}
+</script>
+{% endblock %}

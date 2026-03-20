@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} {{ p.size }} | ZoneLight{% endblock %}
+{% block head %}
+<style>
+.breadcrumb { padding: 14px 40px; font-size: 0.8rem; color: var(--text-dim); background: var(--bg2); border-bottom: 1px solid var(--border); }
+.breadcrumb a { color: var(--text-dim); }
+.breadcrumb a:hover { color: var(--teal-light); }
+.breadcrumb span { margin: 0 6px; }
+
+.product-wrap { max-width: 1140px; margin: 48px auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+
+/* IMAGE */
+.product-image {
+  background: linear-gradient(135deg, var(--bg2), var(--bg3));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  font-size: 9rem;
+  position: relative;
+  overflow: hidden;
+}
+.product-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0,194,168,0.08), transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 8px;
+  letter-spacing: 0.3px;
+}
+
+/* PRODUCT INFO */
+.product-info { display: flex; flex-direction: column; gap: 0; }
+.product-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.product-info h1 { font-size: 1.8rem; font-weight: 800; color: var(--white); line-height: 1.25; margin-bottom: 6px; letter-spacing: -0.3px; }
+
+.rating-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.stars { color: var(--teal-light); font-size: 1rem; letter-spacing: 2px; }
+.review-count { font-size: 0.82rem; color: var(--text-muted); }
+
+.price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.price-row .price { font-size: 2.4rem; font-weight: 900; color: var(--white); }
+.price-row .compare { font-size: 1rem; color: var(--text-dim); text-decoration: line-through; }
+.savings { font-size: 0.85rem; color: var(--green); margin-bottom: 6px; }
+.stock-row { font-size: 0.82rem; color: var(--green); margin-bottom: 20px; }
+
+.best-for { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.animal-tag {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(0,194,168,0.1);
+  border: 1px solid rgba(0,194,168,0.25);
+  color: var(--teal-light);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cta-wrap { display: flex; gap: 12px; margin-bottom: 20px; }
+.cta-wrap button { flex: 1; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+.btn-buy { background: var(--teal); color: #fff; border: none; box-shadow: 0 4px 20px var(--teal-glow); }
+.btn-buy:hover { background: var(--teal-light); transform: translateY(-1px); }
+.btn-save { background: transparent; border: 1.5px solid var(--border); color: var(--text-muted); }
+.btn-save:hover { border-color: var(--teal); color: var(--white); }
+
+/* REMINDER BOX */
+.reminder-box {
+  background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.reminder-box .rb-title { font-size: 0.88rem; font-weight: 700; color: #34d399; margin-bottom: 8px; }
+.reminder-box p { font-size: 0.82rem; color: #6ee7b7; line-height: 1.6; margin-bottom: 12px; }
+.reminder-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.reminder-form input {
+  flex: 1; min-width: 140px; padding: 9px 14px;
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 8px; color: var(--white); font-size: 0.82rem; font-family: 'Inter', sans-serif;
+}
+.reminder-form input:focus { outline: none; border-color: var(--green); }
+.reminder-form input::placeholder { color: var(--text-dim); }
+.reminder-form button {
+  padding: 9px 16px; background: var(--green); color: #000;
+  border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.reminder-form button:hover { background: #34d399; }
+.reminder-success { font-size: 0.78rem; color: var(--green); margin-top: 8px; display: none; }
+
+/* TRUST ROW */
+.trust-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.trust-item-sm { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-muted); }
+
+/* SPECS TABLE */
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-bottom: 1px solid var(--border); }
+.spec-table tr:last-child { border-bottom: none; }
+.spec-table td { padding: 11px 0; font-size: 0.88rem; }
+.spec-table td:first-child { color: var(--text-muted); width: 48%; font-weight: 500; }
+.spec-table td:last-child { color: var(--white); font-weight: 600; }
+
+/* TABS */
+.tabs-section { max-width: 1140px; margin: 0 auto; padding: 0 40px 80px; }
+.tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.tab {
+  padding: 14px 24px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+}
+.tab:hover { color: var(--white); }
+.tab.active { color: var(--teal-light); border-bottom-color: var(--teal); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.desc h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin: 24px 0 10px; }
+.desc h3:first-child { margin-top: 0; }
+.desc p { color: var(--text-muted); line-height: 1.8; margin-bottom: 12px; font-size: 0.92rem; }
+.desc ul { padding-left: 20px; color: var(--text-muted); line-height: 2.2; font-size: 0.92rem; }
+
+.faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.faq-q::before { content: '+ '; color: var(--teal-light); }
+.faq-a { color: var(--text-muted); line-height: 1.7; font-size: 0.88rem; }
+
+/* RELATED */
+.related-section { max-width: 1140px; margin: 0 auto; padding: 0 40px 60px; }
+.related-section h2 { font-size: 1.2rem; font-weight: 800; color: var(--white); margin-bottom: 20px; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.related-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; transition: all 0.2s;
+}
+.related-card:hover { border-color: var(--border-teal); }
+.related-card h4 { color: var(--white); font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+.related-card .rspec { color: var(--text-muted); font-size: 0.78rem; margin-bottom: 10px; }
+.related-card .rprice { color: var(--white); font-weight: 800; margin-bottom: 12px; font-size: 1.1rem; }
+.related-card button { width: 100%; padding: 9px; background: var(--teal); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+.related-card button:hover { background: var(--teal-light); }
+
+@media(max-width:768px) {
+  .product-wrap { grid-template-columns: 1fr; gap: 30px; padding: 0 20px; }
+  .breadcrumb { padding: 12px 20px; }
+  .tabs-section, .related-section { padding-left: 20px; padding-right: 20px; }
+  .cta-wrap { flex-direction: column; }
+  .product-image { min-height: 260px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+  <a href="/">Home</a><span>›</span>
+  <a href="/#products">UVB Lighting</a><span>›</span>
+  {{ p.name }} {{ p.size }}
+</div>
+
+<div class="product-wrap">
+  <div class="product-image">
+    <div class="hero-badge">Ferguson Zone {{ p.zone }}</div>
+    💡
+  </div>
+
+  <div class="product-info">
+    <div class="product-eyebrow">
+      <span class="badge badge-blue">{{ p.brand }}</span>
+      <span class="badge badge-green">{{ p.uvb_pct }}% UVB</span>
+    </div>
+    <h1>{{ p.name }}<br>{{ p.size }} — Zone {{ p.zone }}</h1>
+
+    <div class="rating-row">
+      <span class="stars">★★★★★</span>
+      <span class="review-count">4.8 · 127 reviews</span>
+    </div>
+
+    <div class="price-row">
+      <span class="price">${{ "%.2f"|format(p.price) }}</span>
+      <span class="compare">${{ "%.2f"|format(p.compare_price) }}</span>
+    </div>
+    <div class="savings">✓ Save ${{ "%.2f"|format(p.compare_price - p.price) }} vs. competitors</div>
+    <div class="stock-row">✓ In stock — {{ p.stock }} available</div>
+
+    <div class="best-for">
+      {% for animal in p.best_for %}
+      <span class="animal-tag">🦎 {{ animal }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="cta-wrap">
+      <button class="btn-buy" onclick="addToCart('{{ p.id }}')">Add to Cart — ${{ "%.2f"|format(p.price) }}</button>
+      <button class="btn-save">♡ Save</button>
+    </div>
+
+    <div class="reminder-box">
+      <div class="rb-title">🔔 Free Replacement Reminder</div>
+      <p>UVB fades after 12 months even when the bulb looks bright. Enter your email and we'll remind you at 11 months — before your reptile's health is affected.</p>
+      <div class="reminder-form">
+        <input type="text" id="rname" placeholder="Name (optional)"/>
+        <input type="email" id="remail" placeholder="your@email.com"/>
+        <button onclick="signupReminder('{{ p.id }}')">Remind Me</button>
+      </div>
+      <div class="reminder-success" id="rsuccess"></div>
+    </div>
+
+    <div class="trust-row">
+      <span class="trust-item-sm">🚚 Free ship over $49</span>
+      <span class="trust-item-sm">↩️ 30-day returns</span>
+      <span class="trust-item-sm">✅ Vet-recommended</span>
+      <span class="trust-item-sm">🛡️ 2-year warranty</span>
+    </div>
+
+    <table class="spec-table">
+      <tr><td>UVB Output</td><td>{{ p.uvb_pct }}% · {{ p.uvi }} UVI</td></tr>
+      <tr><td>Wattage</td><td>{{ p.wattage }}W</td></tr>
+      <tr><td>Length</td><td>{{ p.size }}</td></tr>
+      <tr><td>Ferguson Zone</td><td>Zone {{ p.zone }}</td></tr>
+      <tr><td>Bulb Type</td><td>T5 High Output Fluorescent</td></tr>
+      <tr><td>Effective Lifespan</td><td>{{ p.lifespan_months }} months UVB</td></tr>
+      <tr><td>Warranty</td><td>2 years</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="tabs-section">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('desc',this)">Description</div>
+    <div class="tab" onclick="showTab('faq',this)">FAQ</div>
+  </div>
+
+  <div id="desc" class="tab-content desc active">
+    <h3>Why This Bulb?</h3>
+    <p>The Reptile Systems Zone {{ p.zone }} T5 is a Ferguson Zone-rated T5 HO fluorescent lamp that delivers {{ p.uvi }} UVI at proper placement distance. This is the correct bulb for {{ p.best_for|join(', ') }} based on their natural sun exposure habits in the wild — not just something that looks bright in a cage.</p>
+    <p>Reptile Systems T5 lamps maintain consistent UVB output throughout their rated lifespan. The 30% UVA output also stimulates natural feeding, breeding, and basking behaviors that owners with inferior bulbs rarely see.</p>
+    <h3>Placement Guide</h3>
+    <ul>
+      <li>Over mesh top: basking perch 7–11" below bulb</li>
+      <li>Inside enclosure: mount 12–18" above basking spot</li>
+      <li>Always provide a shaded area with zero UV exposure</li>
+      <li>Replace every {{ p.lifespan_months }} months — UVB fades before the bulb does</li>
+    </ul>
+    <h3>Compatible Fixtures</h3>
+    <ul>
+      <li>Reptile Systems EcoPro T5 Kit (recommended)</li>
+      <li>Any standard T5 HO fluorescent fixture</li>
+      <li>Reflector fixtures effectively double UVB coverage</li>
+    </ul>
+  </div>
+
+  <div id="faq" class="tab-content">
+    <div class="faq-item">
+      <div class="faq-q">Do I need a special fixture?</div>
+      <div class="faq-a">Yes — T5 HO fixtures only. Not compatible with T8 fixtures. The Reptile Systems EcoPro T5 Kit pairs perfectly with this bulb and includes a high-efficiency reflector.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">When do I replace it?</div>
+      <div class="faq-a">Every {{ p.lifespan_months }} months. The bulb will still look bright after a year but UVB output has faded to unsafe levels — this is the single most common mistake reptile keepers make. Sign up for our reminder above and we'll handle the timing for you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How does this compare to Arcadia?</div>
+      <div class="faq-a">Both are premium European T5 HO bulbs with comparable output. Arcadia recently shifted some manufacturing to Hungary and keepers have reported inconsistency in newer batches. Reptile Systems maintains consistent quality and is priced better right now.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I use a thermostat or dimmer?</div>
+      <div class="faq-a">No — T5 HO fluorescent bulbs require a dedicated T5 ballast and cannot be dimmed. For heat control, use a separate basking or ceramic heat emitter bulb on a thermostat.</div>
+    </div>
+  </div>
+</div>
+
+{% if related %}
+<div class="related-section">
+  <h2>Other Zone {{ p.zone }} Options</h2>
+  <div class="related-grid">
+    {% for r in related %}
+    <div class="related-card">
+      <h4>{{ r.name }}</h4>
+      <div class="rspec">{{ r.size }} · {{ r.uvb_pct }}% UVB · {{ r.wattage }}W</div>
+      <div class="rprice">${{ "%.2f"|format(r.price) }}</div>
+      <button onclick="addToCart('{{ r.id }}')">Add to Cart</button>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+async function signupReminder(pid) {
+  const email = document.getElementById('remail').value.trim();
+  const name = document.getElementById('rname').value.trim();
+  if(!email) { showToast('Enter your email first', '#f59e0b'); return; }
+  const res = await fetch('/api/reminder/signup', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({email, name, product_id: pid})
+  });
+  const data = await res.json();
+  const el = document.getElementById('rsuccess');
+  el.textContent = '✓ ' + data.message;
+  el.style.display = 'block';
+  showToast('✓ Reminder set!');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block title %}ZoneLight — Science-Backed UVB for Reptiles{% endblock %}
+{% block head %}
+<style>
+.hero {
+  position: relative; overflow: hidden;
+  padding: 110px 48px 90px; text-align: center;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,194,168,0.12) 0%, transparent 70%), var(--bg);
+}
+.hero-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(0,194,168,0.08); border: 1px solid rgba(0,194,168,0.25);
+  color: var(--teal-light); padding: 6px 14px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700; margin-bottom: 24px; letter-spacing: 0.5px;
+}
+.hero h1 {
+  font-size: 3.4rem; font-weight: 900; color: var(--white);
+  line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.8px;
+}
+.hero h1 .accent {
+  background: linear-gradient(135deg, #00c2a8, #00ffd5);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 36px; line-height: 1.75; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* PAIN POINT STRIP */
+.pain-strip {
+  background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 20px 48px;
+}
+.pain-inner {
+  max-width: 900px; margin: 0 auto; display: flex;
+  align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+}
+.pain-text {
+  font-size: 0.92rem; color: var(--text-muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.pain-text strong { color: var(--white); }
+.pain-divider { color: var(--text-dim); }
+
+/* TRUST BAR */
+.trust-bar {
+  background: var(--bg3); border-bottom: 1px solid var(--border);
+  padding: 14px 48px; display: flex; justify-content: center;
+  gap: 36px; flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+.trust-item .ti { color: var(--teal-light); }
+
+/* SECTION */
+.section { max-width: 1120px; margin: 0 auto; padding: 72px 48px; }
+.section-header { margin-bottom: 40px; }
+.section-header h2 { font-size: 1.7rem; font-weight: 800; color: var(--white); margin-bottom: 8px; letter-spacing: -0.3px; }
+.section-header p { color: var(--text-muted); font-size: 0.92rem; }
+
+/* PRODUCT GRID */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px; }
+.product-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; transition: all 0.25s;
+}
+.product-card:hover {
+  border-color: rgba(0,194,168,0.4);
+  box-shadow: 0 12px 40px rgba(0,194,168,0.1);
+  transform: translateY(-3px);
+}
+.card-img {
+  background: linear-gradient(135deg, var(--bg3), var(--bg4));
+  height: 170px; display: flex; align-items: center; justify-content: center;
+  font-size: 3.8rem; border-bottom: 1px solid var(--border); position: relative;
+}
+.zone-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--teal); color: #000;
+  font-size: 0.68rem; font-weight: 800; padding: 4px 9px; border-radius: 6px;
+}
+.card-body { padding: 18px; }
+.card-brand { font-size: 0.68rem; color: var(--teal-light); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.card-name { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.35; }
+.card-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip-sm {
+  background: var(--bg4); border: 1px solid var(--border);
+  color: var(--text-muted); font-size: 0.68rem; font-weight: 600;
+  padding: 3px 8px; border-radius: 5px;
+}
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.price-block .price { font-size: 1.35rem; font-weight: 900; color: var(--white); }
+.price-block .compare { font-size: 0.76rem; color: var(--text-dim); text-decoration: line-through; }
+.card-actions { display: flex; gap: 7px; }
+.card-actions a {
+  padding: 7px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 600;
+  background: var(--bg4); border: 1px solid var(--border); color: var(--text-muted);
+  transition: all 0.2s;
+}
+.card-actions a:hover { border-color: var(--teal); color: var(--white); }
+.card-actions button {
+  padding: 7px 13px; border-radius: 7px; font-size: 0.76rem; font-weight: 700;
+  background: var(--teal); color: #000; border: none; cursor: pointer;
+  transition: all 0.2s; box-shadow: 0 2px 10px var(--teal-glow);
+}
+.card-actions button:hover { background: var(--teal-light); }
+
+/* DIFFERENTIATOR SECTION */
+.diff-section { max-width: 1120px; margin: 0 auto; padding: 0 48px 72px; }
+.diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.diff-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px;
+}
+.diff-icon { font-size: 2rem; margin-bottom: 14px; }
+.diff-card h3 { font-size: 0.95rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+.diff-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; }
+
+/* REMINDER SECTION */
+.reminder-wrap { max-width: 1120px; margin: 0 auto; padding: 0 48px 80px; }
+.reminder-inner {
+  background: linear-gradient(135deg, var(--bg2) 0%, rgba(0,194,168,0.05) 100%);
+  border: 1px solid rgba(0,194,168,0.2);
+  border-radius: 20px; padding: 52px;
+  display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+}
+.reminder-inner h3 { font-size: 1.4rem; font-weight: 800; color: var(--white); margin-bottom: 12px; letter-spacing: -0.2px; }
+.reminder-inner p { color: var(--text-muted); line-height: 1.75; margin-bottom: 20px; font-size: 0.92rem; max-width: 480px; }
+.reminder-form { display: flex; gap: 10px; }
+.reminder-form input { flex: 1; }
+.reminder-sub { font-size: 0.73rem; color: var(--text-dim); margin-top: 10px; }
+.reminder-big-icon { font-size: 5rem; opacity: 0.5; }
+
+@media(max-width:900px) { .diff-grid { grid-template-columns: 1fr; } }
+@media(max-width:768px) {
+  .hero { padding: 72px 20px 56px; }
+  .hero h1 { font-size: 2.3rem; }
+  .pain-strip, .trust-bar { padding: 12px 20px; }
+  .section, .diff-section, .reminder-wrap { padding-left: 20px; padding-right: 20px; }
+  .reminder-inner { grid-template-columns: 1fr; padding: 32px 24px; }
+  .reminder-big-icon { display: none; }
+  .reminder-form { flex-direction: column; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">⚡ Ferguson Zone Science · Lab-Tested UVB</div>
+    <h1>Your bulb looks fine.<br><span class="accent">It isn't.</span></h1>
+    <p>After 12 months, UVB output is gone — but the light keeps glowing. Most reptile owners never know. We solve that.</p>
+    <div class="hero-btns">
+      <a href="/quiz" class="btn btn-primary">Find the Right Bulb →</a>
+      <a href="#products" class="btn btn-outline">Shop UVB Lighting</a>
+    </div>
+  </div>
+</div>
+
+<div class="pain-strip">
+  <div class="pain-inner">
+    <span class="pain-text">😰 <span>UVB fails <strong>silently</strong> — no warning, no indicator light</span></span>
+    <span class="pain-divider">·</span>
+    <span class="pain-text">🦴 <strong>MBD</strong> is the #1 preventable reptile disease</span>
+    <span class="pain-divider">·</span>
+    <span class="pain-text">🔔 <strong>We remind you</strong> before it's a problem</span>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-item"><span class="ti">🔬</span> Ferguson Zone rated</div>
+  <div class="trust-item"><span class="ti">🚚</span> Free shipping over $49</div>
+  <div class="trust-item"><span class="ti">🔔</span> Free replacement reminders</div>
+  <div class="trust-item"><span class="ti">↩️</span> 30-day returns</div>
+  <div class="trust-item"><span class="ti">⭐</span> 4.8 / 5 stars</div>
+</div>
+
+<div class="section" id="products">
+  <div class="section-header">
+    <h2>UVB Lighting</h2>
+    <p>Reptile Systems T5 High Output — premium European-made bulbs at fair prices.</p>
+  </div>
+  <div class="product-grid">
+    {% for p in products %}
+    <div class="product-card">
+      <div class="card-img">
+        💡
+        <div class="zone-badge">Zone {{ p.zone }}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-brand">{{ p.brand }}</div>
+        <div class="card-name">{{ p.name }}<br>{{ p.size }} · {{ p.wattage }}W</div>
+        <div class="card-chips">
+          <span class="chip-sm">{{ p.uvb_pct }}% UVB</span>
+          <span class="chip-sm">{{ p.uvi }} UVI</span>
+          <span class="chip-sm">T5 HO</span>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <div class="price">${{ "%.2f"|format(p.price) }}</div>
+            <div class="compare">${{ "%.2f"|format(p.compare_price) }} elsewhere</div>
+          </div>
+          <div class="card-actions">
+            <a href="/product/{{ p.id }}">Info</a>
+            <button onclick="addToCart('{{ p.id }}')">+ Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="diff-section">
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-icon">🔬</div>
+      <h3>Ferguson Zone Matched</h3>
+      <p>Every bulb is matched to a specific Ferguson Zone — so you get the exact UVI your animal needs, not a generic guess.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">🔔</div>
+      <h3>Automatic Replacement Reminders</h3>
+      <p>We email you at 11 months when UVB starts failing — before your reptile shows symptoms. No app, no tracking, just one email.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon">🏭</div>
+      <h3>European-Made Quality</h3>
+      <p>Reptile Systems T5 HO bulbs are precision-manufactured — consistent output, consistent spectrum, 2-year warranty.</p>
+    </div>
+  </div>
+</div>
+
+<div class="reminder-wrap">
+  <div class="reminder-inner">
+    <div>
+      <div class="badge badge-teal" style="margin-bottom:16px">🔔 Completely Free</div>
+      <h3>Never Miss a Bulb Replacement</h3>
+      <p>UVB bulbs fail invisibly. The light keeps glowing but the UV is gone — and metabolic bone disease can develop in weeks. Enter your email and we'll tell you exactly when to replace it.</p>
+      <div class="reminder-form">
+        <input class="input" type="email" id="home-email" placeholder="your@email.com"/>
+        <button class="btn btn-primary" onclick="signupReminder()">Remind Me Free</button>
+      </div>
+      <p class="reminder-sub">One email at 11 months. That's it. No spam.</p>
+    </div>
+    <div class="reminder-big-icon">🔔</div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+async function signupReminder() {
+  const email = document.getElementById('home-email').value.trim();
+  if(!email) { showToast('Enter your email first', '#f59e0b'); return; }
+  const res = await fetch('/api/leads', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({email, source: 'homepage'})
+  });
+  const data = await res.json();
+  if(data.success) showToast('✓ Reminder set! We\'ll email you in 11 months.');
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const el = document.querySelector(a.getAttribute('href'));
+    if(el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+{% endblock %}
